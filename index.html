@@ -1,0 +1,782 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Path General Contractors | Commercial Renovation Specialists | Vancouver & Lower Mainland</title>
+  <meta name="description" content="Path General Contractors — commercial renovation specialists serving Vancouver and the Lower Mainland. Design-build, construction management, and general contracting for malls, retail, offices, and multi-family.">
+  <meta name="keywords" content="commercial renovation Vancouver, general contractor Langley, design build BC, construction management Lower Mainland, retail renovation, office renovation, mall renovation">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Work+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --navy: #1e3a5f;
+      --slate: #2b4c7e;
+      --steel: #4a6fa5;
+      --amber: #d4952a;
+      --amber-light: #e8b04a;
+      --concrete: #f0ece6;
+      --white: #ffffff;
+      --text-dark: #1a1a1a;
+      --text-mid: #4a4a4a;
+      --text-light: #8a8a8a;
+      --heading: 'Bebas Neue', sans-serif;
+      --body: 'Work Sans', sans-serif;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--body);
+      font-weight: 400;
+      color: var(--text-dark);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ─── NAV ─── */
+    .nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(0,0,0,0.08);
+      transition: background 0.3s;
+    }
+    .nav-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 72px;
+    }
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      text-decoration: none;
+    }
+    .nav-logo-img { height: 44px; width: auto; }
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+      align-items: center;
+    }
+    .nav-links a {
+      color: var(--navy);
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 500;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--amber); }
+    .nav-cta {
+      background: var(--amber) !important;
+      color: var(--white) !important;
+      padding: 0.6rem 1.4rem;
+      border-radius: 3px;
+      font-weight: 600 !important;
+      transition: background 0.2s !important;
+    }
+    .nav-cta:hover { background: var(--amber-light) !important; }
+
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      background: none;
+      border: none;
+      padding: 4px;
+    }
+    .hamburger span {
+      width: 26px;
+      height: 2px;
+      background: var(--navy);
+      transition: all 0.3s;
+    }
+
+    /* ─── HERO ─── */
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      background: url('images/hero.jpg') center/cover no-repeat;
+      overflow: hidden;
+    }
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 2rem;
+      padding-top: 72px;
+    }
+    .hero-eyebrow {
+      font-family: var(--body);
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--amber);
+      margin-bottom: 1rem;
+      text-shadow: 1px 1px 4px rgba(0,0,0,0.5);
+    }
+    .hero h1 {
+      font-family: var(--heading);
+      font-size: clamp(3.5rem, 8vw, 7rem);
+      color: var(--white);
+      line-height: 0.95;
+      letter-spacing: 2px;
+      margin-bottom: 1.5rem;
+      text-shadow: 2px 2px 8px rgba(0,0,0,0.6);
+    }
+    .hero-sub {
+      font-size: 1.15rem;
+      color: rgba(255,255,255,0.9);
+      max-width: 560px;
+      line-height: 1.7;
+      margin-bottom: 2.5rem;
+      font-weight: 300;
+      text-shadow: 1px 1px 4px rgba(0,0,0,0.5);
+    }
+    .hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 1rem 2rem;
+      font-family: var(--body);
+      font-size: 0.9rem;
+      font-weight: 600;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      transition: all 0.25s;
+    }
+    .btn-primary {
+      background: var(--amber);
+      color: var(--white);
+    }
+    .btn-primary:hover { background: var(--amber-light); transform: translateY(-2px); }
+    .btn-outline {
+      background: transparent;
+      color: var(--white);
+      border: 1px solid rgba(255,255,255,0.3);
+    }
+    .btn-outline:hover { border-color: var(--amber); color: var(--amber); }
+
+    /* ─── SECTIONS ─── */
+    section { padding: 6rem 2rem; }
+    .container { max-width: 1200px; margin: 0 auto; }
+
+    .section-eyebrow {
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--amber);
+      margin-bottom: 0.75rem;
+    }
+    .section-title {
+      font-family: var(--heading);
+      font-size: clamp(2.5rem, 5vw, 3.5rem);
+      letter-spacing: 2px;
+      color: var(--navy);
+      margin-bottom: 1rem;
+    }
+    .section-desc {
+      font-size: 1.05rem;
+      color: var(--text-mid);
+      max-width: 640px;
+      line-height: 1.8;
+      font-weight: 300;
+    }
+
+    /* ─── SERVICES ─── */
+    .services { background: var(--white); }
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+      margin-top: 3.5rem;
+    }
+    .service-card {
+      position: relative;
+      overflow: hidden;
+      border-radius: 4px;
+      background: var(--concrete);
+      transition: transform 0.3s;
+    }
+    .service-card:hover { transform: translateY(-6px); }
+    .service-card img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      display: block;
+    }
+    .service-card-body { padding: 2rem; }
+    .service-card h3 {
+      font-family: var(--heading);
+      font-size: 1.6rem;
+      letter-spacing: 1px;
+      color: var(--navy);
+      margin-bottom: 0.75rem;
+    }
+    .service-card p {
+      font-size: 0.95rem;
+      color: var(--text-mid);
+      line-height: 1.7;
+      font-weight: 300;
+    }
+
+    /* ─── RENOVATION TYPES BANNER ─── */
+    .reno-types {
+      background: var(--navy);
+      padding: 3.5rem 2rem;
+      text-align: center;
+    }
+    .reno-types p {
+      max-width: 900px;
+      margin: 0 auto;
+      color: rgba(255,255,255,0.8);
+      font-size: 0.95rem;
+      letter-spacing: 1px;
+      line-height: 2;
+      font-weight: 300;
+    }
+    .reno-types strong { color: var(--amber); font-weight: 600; }
+
+    /* ─── VALUES ─── */
+    .values { background: var(--concrete); }
+    .values-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 2rem;
+      margin-top: 3.5rem;
+    }
+    .value-card {
+      background: var(--white);
+      padding: 2.5rem 2rem;
+      border-radius: 4px;
+      border-top: 3px solid var(--amber);
+      transition: transform 0.3s;
+    }
+    .value-card:hover { transform: translateY(-4px); }
+    .value-icon {
+      width: 48px;
+      height: 48px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1.25rem;
+      font-size: 1.8rem;
+    }
+    .value-card h3 {
+      font-family: var(--heading);
+      font-size: 1.3rem;
+      letter-spacing: 1px;
+      color: var(--navy);
+      margin-bottom: 0.75rem;
+    }
+    .value-card p {
+      font-size: 0.9rem;
+      color: var(--text-mid);
+      line-height: 1.7;
+      font-weight: 300;
+    }
+
+    /* ─── ABOUT ─── */
+    .about { background: var(--white); }
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+      margin-top: 3rem;
+    }
+    .about-img {
+      width: 100%;
+      border-radius: 4px;
+      object-fit: cover;
+      aspect-ratio: 4/3;
+    }
+    .about-text p {
+      font-size: 1.05rem;
+      color: var(--text-mid);
+      line-height: 1.9;
+      font-weight: 300;
+      margin-bottom: 1.5rem;
+    }
+
+    /* ─── CAREERS ─── */
+    .careers {
+      background: var(--navy);
+      color: var(--white);
+      position: relative;
+      overflow: hidden;
+    }
+    .careers::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: url('images/careers-bg.jpg') center/cover no-repeat;
+      opacity: 0.15;
+    }
+    .careers .container { position: relative; z-index: 2; }
+    .careers .section-title { color: var(--white); }
+    .careers-content {
+      max-width: 700px;
+      margin-top: 2rem;
+    }
+    .careers-content p {
+      color: rgba(255,255,255,0.75);
+      font-size: 1.05rem;
+      line-height: 1.8;
+      font-weight: 300;
+      margin-bottom: 1.5rem;
+    }
+    .perks-row {
+      display: flex;
+      gap: 2rem;
+      margin-top: 2rem;
+      flex-wrap: wrap;
+    }
+    .perk {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      color: var(--amber);
+      font-weight: 500;
+      font-size: 0.95rem;
+    }
+    .perk-icon { font-size: 1.3rem; }
+
+    /* ─── CONTACT ─── */
+    .contact { background: var(--concrete); }
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      margin-top: 3rem;
+    }
+    .contact-info h3 {
+      font-family: var(--heading);
+      font-size: 1.6rem;
+      letter-spacing: 1px;
+      color: var(--navy);
+      margin-bottom: 1rem;
+    }
+    .contact-info p {
+      color: var(--text-mid);
+      font-size: 0.95rem;
+      line-height: 1.8;
+      margin-bottom: 1.5rem;
+    }
+    .contact-detail {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+      color: var(--text-mid);
+      font-size: 0.95rem;
+    }
+    .contact-detail strong { color: var(--navy); }
+    .contact-detail a {
+      color: var(--amber);
+      text-decoration: none;
+    }
+    .contact-detail a:hover { text-decoration: underline; }
+
+    .contact-form { display: flex; flex-direction: column; gap: 1rem; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .contact-form input,
+    .contact-form textarea {
+      width: 100%;
+      padding: 1rem 1.25rem;
+      font-family: var(--body);
+      font-size: 0.95rem;
+      border: 1px solid #d4d0ca;
+      border-radius: 3px;
+      background: var(--white);
+      color: var(--text-dark);
+      transition: border-color 0.2s;
+      outline: none;
+    }
+    .contact-form input:focus,
+    .contact-form textarea:focus { border-color: var(--amber); }
+    .contact-form textarea { height: 150px; resize: vertical; }
+    .contact-form .btn { align-self: flex-start; }
+    .form-status {
+      display: none;
+      padding: 1rem;
+      border-radius: 3px;
+      font-size: 0.9rem;
+      font-weight: 500;
+    }
+    .form-status.success {
+      display: block;
+      background: #e8f5e9;
+      color: #2e7d32;
+    }
+    .form-status.error {
+      display: block;
+      background: #ffebee;
+      color: #c62828;
+    }
+
+    /* ─── FOOTER ─── */
+    .footer {
+      background: var(--navy);
+      color: rgba(255,255,255,0.5);
+      padding: 3rem 2rem;
+    }
+    .footer-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+    .footer-logo { display: flex; align-items: center; }
+    .footer-logo-img { height: 40px; width: auto; }
+    .social-links { display: flex; gap: 1rem; }
+    .social-links a {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 1px solid rgba(255,255,255,0.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: rgba(255,255,255,0.6);
+      text-decoration: none;
+      font-size: 0.85rem;
+      transition: all 0.2s;
+    }
+    .social-links a:hover {
+      border-color: var(--amber);
+      color: var(--amber);
+    }
+    .footer-copy { font-size: 0.8rem; width: 100%; text-align: center; margin-top: 2rem; padding-top: 2rem; border-top: 1px solid rgba(255,255,255,0.08); }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 968px) {
+      .services-grid { grid-template-columns: 1fr; max-width: 500px; }
+      .values-grid { grid-template-columns: 1fr 1fr; }
+      .about-grid { grid-template-columns: 1fr; }
+      .contact-grid { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+      .hamburger { display: flex; }
+      .nav-links.open {
+        display: flex;
+        flex-direction: column;
+        position: absolute;
+        top: 72px;
+        left: 0;
+        right: 0;
+        background: rgba(255, 255, 255, 0.98);
+        padding: 2rem;
+        gap: 1.25rem;
+      }
+    }
+    @media (max-width: 600px) {
+      .values-grid { grid-template-columns: 1fr; }
+      .form-row { grid-template-columns: 1fr; }
+      .perks-row { flex-direction: column; }
+      section { padding: 4rem 1.25rem; }
+    }
+
+    /* ─── ANIMATIONS ─── */
+    .fade-up {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+    .fade-up.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav class="nav">
+    <div class="nav-inner">
+      <a href="#" class="nav-logo"><img src="images/logo.gif" alt="Path General Contractors" class="nav-logo-img"></a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#services">Services</a></li>
+        <li><a href="#values">Values</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#careers">Careers</a></li>
+        <li><a href="#contact">Contact</a></li>
+        <li><a href="tel:604-595-1300" class="nav-cta">604-595-1300</a></li>
+      </ul>
+      <button class="hamburger" id="hamburger" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero" id="home">
+    <div class="hero-content">
+      <p class="hero-eyebrow">Vancouver &amp; Lower Mainland</p>
+      <h1>COMMERCIAL<br>RENOVATION<br>SPECIALISTS</h1>
+      <p class="hero-sub">From design through to completion, Path General Contractors delivers worry-free commercial renovation experiences built on strong communication, skilled trades, and relentless project management.</p>
+      <div class="hero-actions">
+        <a href="tel:604-595-1300" class="btn btn-primary">Call 604-595-1300</a>
+        <a href="#contact" class="btn btn-outline">Get a Quote</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- RENOVATION TYPES -->
+  <div class="reno-types">
+    <p>
+      <strong>Mall Exterior &amp; Common Areas</strong> &nbsp;•&nbsp;
+      <strong>Large Retail Fit-Out &amp; Renovations</strong> &nbsp;•&nbsp;
+      <strong>Office Interiors</strong> &nbsp;•&nbsp;
+      <strong>Multi-Family Building Upgrades</strong> &nbsp;•&nbsp;
+      <strong>Strata Common Areas</strong> &nbsp;•&nbsp;
+      <strong>Building Exterior Upgrades</strong> &nbsp;•&nbsp;
+      <strong>Restaurants</strong>
+    </p>
+  </div>
+
+  <!-- SERVICES -->
+  <section class="services" id="services">
+    <div class="container">
+      <p class="section-eyebrow fade-up">What We Do</p>
+      <h2 class="section-title fade-up">CONSTRUCTION SERVICES</h2>
+      <p class="section-desc fade-up">Full-service commercial renovation from initial concept through project closeout.</p>
+      <div class="services-grid">
+        <div class="service-card fade-up">
+          <img src="images/design-build.jpg" alt="Design-Build commercial renovation" loading="lazy">
+          <div class="service-card-body">
+            <h3>DESIGN-BUILD</h3>
+            <p>From the initial design, PATH helps you visualize the full picture on your commercial renovation project. We make sure all designs are complete so there are no surprises down the road.</p>
+          </div>
+        </div>
+        <div class="service-card fade-up">
+          <img src="images/construction-mgmt.jpeg" alt="Construction management services" loading="lazy">
+          <div class="service-card-body">
+            <h3>CONSTRUCTION MANAGEMENT</h3>
+            <p>When it comes to managing the project, our highly skilled and professional team will make sure everything goes as smooth as freshly poured concrete.</p>
+          </div>
+        </div>
+        <div class="service-card fade-up">
+          <img src="images/general-contracting.jpg" alt="General contracting services" loading="lazy">
+          <div class="service-card-body">
+            <h3>GENERAL CONTRACTING</h3>
+            <p>At PATH General Contracting, we take pride on being a team you can depend on. During every aspect of your project, we bring in the right people for the job.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- VALUES -->
+  <section class="values" id="values">
+    <div class="container">
+      <p class="section-eyebrow fade-up">What Drives Us</p>
+      <h2 class="section-title fade-up">OUR VALUES</h2>
+      <div class="values-grid">
+        <div class="value-card fade-up">
+          <div class="value-icon">🤝</div>
+          <h3>TOGETHER IS BETTER</h3>
+          <p>Construction is a team sport and everyone involved needs to contribute.</p>
+        </div>
+        <div class="value-card fade-up">
+          <div class="value-icon">💪</div>
+          <h3>HEALTH IS HAPPINESS</h3>
+          <p>We have to first take care of ourselves so we may take care of others.</p>
+        </div>
+        <div class="value-card fade-up">
+          <div class="value-icon">🔥</div>
+          <h3>STRUGGLE AND EMERGE</h3>
+          <p>Our positive mindset and belief we will always succeed no matter the obstacles in front of us.</p>
+        </div>
+        <div class="value-card fade-up">
+          <div class="value-icon">✅</div>
+          <h3>SEAMLESS EXPERIENCE</h3>
+          <p>We are proud to deliver a project experience that meets our client's objectives, budget, and timeline.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="about" id="about">
+    <div class="container">
+      <div class="about-grid">
+        <div class="fade-up">
+          <img src="images/about.jpg" alt="Path General Contractors team" class="about-img" loading="lazy">
+        </div>
+        <div class="about-text fade-up">
+          <p class="section-eyebrow">Who We Are</p>
+          <h2 class="section-title">ABOUT PATH</h2>
+          <p>PATH General Contracting is committed to delivering the highest quality of work and services to our clients. On all of our projects, we create a worry-free construction experience through strong communication and planning.</p>
+          <p>From the initial design to cleanup, we make sure every project runs smoothly and on budget. Our team of highly skilled professionals brings years of experience in managing, site planning, and construction to provide all of our clients with the high standards required to fully complete any project.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CAREERS -->
+  <section class="careers" id="careers">
+    <div class="container">
+      <p class="section-eyebrow fade-up">Join Our Crew</p>
+      <h2 class="section-title fade-up">WE ARE HIRING</h2>
+      <div class="careers-content fade-up">
+        <p>We're growing and we're looking for talented people to join our team. At Path General Contractors, we are committed to delivering quality work and service to our clients — and that starts with great people.</p>
+        <div class="perks-row">
+          <div class="perk"><span class="perk-icon">💰</span> Competitive hourly rate</div>
+          <div class="perk"><span class="perk-icon">📈</span> Project profit sharing</div>
+          <div class="perk"><span class="perk-icon">😊</span> Job satisfaction</div>
+          <div class="perk"><span class="perk-icon">👥</span> Great people</div>
+        </div>
+        <p style="margin-top: 2.5rem;">Interested? Send your resume to <a href="mailto:dennis@pathgc.com" style="color: var(--amber);">dennis@pathgc.com</a></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="contact" id="contact">
+    <div class="container">
+      <p class="section-eyebrow fade-up">Get In Touch</p>
+      <h2 class="section-title fade-up">CONTACT US</h2>
+      <div class="contact-grid">
+        <div class="contact-info fade-up">
+          <h3>HEAD OFFICE</h3>
+          <div class="contact-detail">
+            <span>📍</span>
+            <div>8840-210th Street<br>Langley, BC V1M 2Y2<br>Canada</div>
+          </div>
+          <div class="contact-detail">
+            <span>📞</span>
+            <div><a href="tel:604-595-1300">604-595-1300</a></div>
+          </div>
+          <div class="contact-detail">
+            <span>📠</span>
+            <div>604-594-1302 (Fax)</div>
+          </div>
+          <div class="contact-detail">
+            <span>✉️</span>
+            <div><a href="mailto:dennis@pathgc.com">dennis@pathgc.com</a></div>
+          </div>
+        </div>
+        <form class="contact-form fade-up" id="contactForm">
+          <div class="form-row">
+            <input type="text" name="name" placeholder="Name *" required>
+            <input type="email" name="email" placeholder="Email *" required>
+          </div>
+          <input type="text" name="subject" placeholder="Subject">
+          <textarea name="message" placeholder="Message" required></textarea>
+          <button type="submit" class="btn btn-primary">Send Message</button>
+          <div class="form-status" id="formStatus"></div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-logo"><img src="images/logo.gif" alt="Path General Contractors" class="footer-logo-img"></div>
+      <div class="social-links">
+        <a href="https://www.facebook.com/Path-General-Contractors-1609498325728073/" target="_blank" rel="noopener" aria-label="Facebook">FB</a>
+        <a href="https://www.youtube.com/channel/UCAUezjPNoFbMTO4Ht-R_CFQ" target="_blank" rel="noopener" aria-label="YouTube">YT</a>
+        <a href="https://www.instagram.com/pathgeneralcontractors/" target="_blank" rel="noopener" aria-label="Instagram">IG</a>
+        <a href="http://linkedin.com/in/dennis-donovan-8412b210" target="_blank" rel="noopener" aria-label="LinkedIn">LI</a>
+      </div>
+      <p class="footer-copy">&copy; 2026 Path General Contractors. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script>
+    // Mobile nav toggle
+    const hamburger = document.getElementById('hamburger');
+    const navLinks = document.getElementById('navLinks');
+    hamburger.addEventListener('click', () => {
+      navLinks.classList.toggle('open');
+    });
+    navLinks.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => navLinks.classList.remove('open'));
+    });
+
+    // Scroll animations
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+    document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+    // Contact form — sends to Formspree (replace YOUR_FORM_ID with your actual ID)
+    // Alternative: uses mailto fallback if Formspree not configured
+    const form = document.getElementById('contactForm');
+    const status = document.getElementById('formStatus');
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const formData = new FormData(form);
+
+      // ── OPTION 1: Formspree (recommended, free 50/mo) ──
+      // Sign up at https://formspree.io, create a form, replace the ID below
+      const FORMSPREE_ID = 'YOUR_FORM_ID';
+
+      if (FORMSPREE_ID === 'YOUR_FORM_ID') {
+        // Fallback: mailto link if Formspree isn't set up yet
+        const name = formData.get('name');
+        const email = formData.get('email');
+        const subject = formData.get('subject') || 'Website Inquiry';
+        const message = formData.get('message');
+        const body = `Name: ${name}%0AEmail: ${email}%0A%0A${message}`;
+        window.location.href = `mailto:dennis@pathgc.com?subject=${encodeURIComponent(subject)}&body=${body}`;
+        status.className = 'form-status success';
+        status.textContent = 'Opening your email client...';
+        return;
+      }
+
+      try {
+        const res = await fetch(`https://formspree.io/f/${FORMSPREE_ID}`, {
+          method: 'POST',
+          body: formData,
+          headers: { 'Accept': 'application/json' }
+        });
+        if (res.ok) {
+          status.className = 'form-status success';
+          status.textContent = 'Message sent! We\'ll be in touch shortly.';
+          form.reset();
+        } else {
+          throw new Error('Form submission failed');
+        }
+      } catch (err) {
+        status.className = 'form-status error';
+        status.textContent = 'Something went wrong. Please call us at 604-595-1300.';
+      }
+    });
+  </script>
+
+</body>
+</html>
