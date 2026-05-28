@@ -1715,24 +1715,43 @@
     (function() {
       var form = document.getElementById('contactForm');
       var status = document.getElementById('formStatus');
+      var RECIPIENT = 'dennis@pathgc.com';
+
+      // Set this to your Formspree form ID to POST submissions to Formspree.
+      // While it stays the placeholder, the form degrades to a mailto: link.
+      var FORMSPREE_ID = 'YOUR_FORM_ID';
+
+      function fieldsFromForm(formData) {
+        return {
+          name: formData.get('name'),
+          email: formData.get('email'),
+          phone: formData.get('phone'),
+          projectType: formData.get('project_type'),
+          message: formData.get('message')
+        };
+      }
+
+      function buildMailtoUrl(recipient, fields) {
+        var subject = 'Website Inquiry - ' + (fields.projectType || 'Not specified');
+        var body = [
+          'Name: ' + (fields.name || ''),
+          'Email: ' + (fields.email || ''),
+          'Phone: ' + (fields.phone || 'Not provided'),
+          'Project Type: ' + (fields.projectType || 'Not specified'),
+          '',
+          fields.message || ''
+        ].join('\n');
+        return 'mailto:' + recipient +
+          '?subject=' + encodeURIComponent(subject) +
+          '&body=' + encodeURIComponent(body);
+      }
 
       form.addEventListener('submit', function(e) {
         e.preventDefault();
         var formData = new FormData(form);
 
-        // Formspree integration (replace YOUR_FORM_ID with actual ID)
-        var FORMSPREE_ID = 'YOUR_FORM_ID';
-
         if (FORMSPREE_ID === 'YOUR_FORM_ID') {
-          // Fallback: mailto
-          var name = formData.get('name');
-          var email = formData.get('email');
-          var phone = formData.get('phone') || 'Not provided';
-          var projectType = formData.get('project_type') || 'Not specified';
-          var message = formData.get('message');
-          var subject = 'Website Inquiry - ' + projectType;
-          var body = 'Name: ' + name + '%0AEmail: ' + email + '%0APhone: ' + phone + '%0AProject Type: ' + projectType + '%0A%0A' + encodeURIComponent(message);
-          window.location.href = 'mailto:dennis@pathgc.com?subject=' + encodeURIComponent(subject) + '&body=' + body;
+          window.location.href = buildMailtoUrl(RECIPIENT, fieldsFromForm(formData));
           status.className = 'form-status success';
           status.textContent = 'Opening your email client...';
           return;
@@ -1755,6 +1774,12 @@
           status.textContent = 'Something went wrong. Please call us at 604-595-1300.';
         });
       });
+
+      // Pure helpers exposed so the test suite can verify mailto construction
+      // without triggering a real navigation.
+      window.PathSite = window.PathSite || {};
+      window.PathSite.buildMailtoUrl = buildMailtoUrl;
+      window.PathSite.fieldsFromForm = fieldsFromForm;
     })();
   </script>
 
